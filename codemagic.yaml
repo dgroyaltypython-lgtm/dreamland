@@ -9,6 +9,9 @@ workflows:
       - name: Generate Android project files using the selected Flutter stable SDK
         script: |
           flutter create --platforms=android --org com.dreamland --project-name dreamland_properties .
+          # `flutter create` scaffolds a default MyApp widget test. This app's
+          # entry widget is DreamlandApp, so remove the unrelated template test.
+          rm -rf test
       - name: Get Flutter dependencies
         script: |
           flutter pub get

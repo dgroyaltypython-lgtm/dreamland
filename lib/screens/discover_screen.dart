@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../api/dreamland_api.dart';
 import '../app_strings.dart';
@@ -332,7 +332,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 2),
               scrollDirection: Axis.horizontal,
               itemCount: items.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 13),
+              separatorBuilder: (_, _) => const SizedBox(width: 13),
               itemBuilder: (context, index) {
                 final item = items[index];
                 return SizedBox(

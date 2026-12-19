@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../api/dreamland_api.dart';
 import '../app_strings.dart';
@@ -71,7 +71,7 @@ class _PropertyDetailScreenState extends State<PropertyDetailScreen> {
             flexibleSpace: FlexibleSpaceBar(
               background: Stack(fit: StackFit.expand, children: [
                 if (property.image != null && property.image!.isNotEmpty)
-                  Image.network(property.image!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _imageFallback())
+                  Image.network(property.image!, fit: BoxFit.cover, errorBuilder: (_, _, _) => _imageFallback())
                 else
                   _imageFallback(),
                 const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x33000000), Color(0xDD081A30)], stops: [0.2, 1]))),

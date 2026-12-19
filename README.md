@@ -1,6 +1,6 @@
 # Dreamland The Real Properties — Android App
 
-A premium Flutter Android client for the deployed Dreamland Konkan property portal. The app uses the existing Django public JSON API for approved property discovery and opens secure Django website workflows inside an in-app WebView.
+A premium Flutter Android client for the deployed Dreamland Konkan property portal. The app uses the existing Django public JSON API for approved property discovery and opens secure Django website workflows inside an in-app WebView. The UI uses Flutter’s standalone `material_ui` package for compatibility with Flutter 3.47 and newer.
 
 ## Features in this first Android release
 
@@ -54,6 +54,8 @@ Install the current Flutter stable SDK, then run from this folder:
 
 ```bash
 flutter create --platforms=android --org com.dreamland --project-name dreamland_properties .
+# Remove the default template test generated for MyApp; this app uses DreamlandApp.
+rm -rf test
 flutter pub get
 dart run flutter_launcher_icons
 flutter analyze

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DreamlandColors {
   static const navy = Color(0xFF081A30);

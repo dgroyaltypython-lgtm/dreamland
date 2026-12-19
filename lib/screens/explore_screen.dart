@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../api/dreamland_api.dart';
 import '../app_strings.dart';
@@ -135,7 +135,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: _categories.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 7),
+          separatorBuilder: (_, _) => const SizedBox(width: 7),
           itemBuilder: (context, index) {
             final item = _categories[index];
             final selected = _category == item;
@@ -160,7 +160,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: _districts.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 7),
+          separatorBuilder: (_, _) => const SizedBox(width: 7),
           itemBuilder: (context, index) {
             final item = _districts[index];
             final selected = _district == item;
