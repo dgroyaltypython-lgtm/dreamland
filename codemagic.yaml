@@ -5,6 +5,7 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       flutter: stable
+      java: 21
     scripts:
       - name: Generate Android project files using the selected Flutter stable SDK
         script: |
@@ -35,6 +36,11 @@ workflows:
       - name: Generate Dreamland launcher icon
         script: |
           dart run flutter_launcher_icons
+      - name: Verify Java runtime for Android Gradle and Lint
+        script: |
+          echo "JAVA_HOME=$JAVA_HOME"
+          java -version
+          flutter doctor -v | grep -A 3 -i "Java version" || true
       - name: Analyze Flutter project
         script: |
           flutter analyze

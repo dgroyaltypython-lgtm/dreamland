@@ -46,7 +46,7 @@ The URL can be changed later from **Account → Connection settings**.
 4. Start a build using the `dreamland-android` workflow from `codemagic.yaml`.
 5. Download the APK files from the build Artifacts section. Use `app-debug.apk` for the first quick phone installation, or `app-release.apk` for optimized testing.
 
-The workflow uses the macOS M2 build machine (so it does not require a paid Linux build machine) and creates the native Android runner with the Flutter stable version selected by Codemagic. This avoids committing a potentially stale Gradle wrapper or Android Gradle Plugin from a different Flutter release.
+The workflow uses the macOS M2 build machine and explicitly selects Java 21 for the Android Gradle/Lint runtime. This avoids the Android Gradle Plugin 9.3.0/9.3.1 lint crash on JDK 17 (`java.util.List.removeLast()`), while creating the native Android runner with the Flutter stable version selected by Codemagic. This avoids committing a potentially stale Gradle wrapper or Android Gradle Plugin from a different Flutter release.
 
 ## Local build (optional)
 
