@@ -1,0 +1,45 @@
+workflows:
+  dreamland-android:
+    name: Dreamland Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android project files using the selected Flutter stable SDK
+        script: |
+          flutter create --platforms=android --org com.dreamland --project-name dreamland_properties .
+      - name: Get Flutter dependencies
+        script: |
+          flutter pub get
+      - name: Apply Dreamland app label and Android internet permission
+        script: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          content = manifest.read_text()
+          if 'android.permission.INTERNET' not in content:
+              content = content.replace('<application', '    <uses-permission android:name="android.permission.INTERNET" />\n    <application', 1)
+          content = content.replace('android:label="dreamland_properties"', 'android:label="Dreamland Properties"')
+          manifest.write_text(content)
+
+          gradle = Path('android/app/build.gradle.kts')
+          if gradle.exists():
+              value = gradle.read_text()
+              value = value.replace('minSdk = flutter.minSdkVersion', 'minSdk = 24')
+              gradle.write_text(value)
+          PY
+      - name: Generate Dreamland launcher icon
+        script: |
+          dart run flutter_launcher_icons
+      - name: Analyze Flutter project
+        script: |
+          flutter analyze
+      - name: Build debug APK for direct device testing
+        script: |
+          flutter build apk --debug
+      - name: Build optimized release APK
+        script: |
+          flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk

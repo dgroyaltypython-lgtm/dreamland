@@ -1,0 +1,35 @@
+name: dreamland_properties
+description: Premium Konkan property discovery app for Dreamland The Real Properties.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.11.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.7.0
+  shared_preferences: ^2.5.6
+  webview_flutter: ^4.14.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/dreamland-logo.webp
+    - assets/images/dreamland-emblem.webp
+    - assets/images/dreamland-logo-original.webp
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/icons/dreamland-app-icon.png
+  adaptive_icon_background: '#081A30'
+  adaptive_icon_foreground: assets/icons/dreamland-app-foreground.png
